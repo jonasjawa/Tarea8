@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS blog_db;
+USE blog_db;
+CREATE TABLE IF NOT EXISTS autores (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(250) NOT NULL,
+  email VARCHAR(250) NOT NULL UNIQUE,
+  imagen VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS entradas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(200) NOT NULL,
+  descripcion TEXT NOT NULL,
+  categoria VARCHAR(100),
+  autor INT,
+  CONSTRAINT fk_entradas_autor
+    FOREIGN KEY (autor_id) REFERENCES autor(id)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE
+);
