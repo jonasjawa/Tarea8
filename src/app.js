@@ -1,6 +1,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
-import authorsRouter from './routes/autores.routes.js';
+import AutoresRouter from './routes/autores.routes.js';
 import postsRouter from './routes/entradas.routes.js';
 
 dotenv.config();
@@ -8,7 +8,7 @@ dotenv.config();
 const app = express();
 app.use(express.json());
 
-app.use('/api/autores', authorsRouter);
+app.use('/api/autores', AutoresRouter);
 app.use('/api/entradas', postsRouter);
 
 const port = process.env.PORT || 3000;
